@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospitality AI Briefing — Wednesday, 2 December 2026</title>
+  <meta name="description" content="Both restaurant delivery and hotel operations crossed production milestones this cycle, with DoorDash dominating the restaurant side across three distin...">
+  <link rel="canonical" href="https://briefings.inverisla.com/briefings/2026-12-02.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <style>
+    :root {
+      --ink: #0e0e0e;
+      --paper: #f5f0e8;
+      --cream: #ede8dc;
+      --accent: #c9a96a;        /* changed from #c8401a — matches inverisla gold */
+      --accent-light: #d9c089;  /* lighter gold variant */
+      --muted: #7a7060;
+      --border: #d4cdc0;
+      --signal: #1a6e3c;
+      --noise: #8b3a1a;
+      --watch: #1a3a6e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+    }
+
+    /* MASTHEAD */
+    .masthead {
+      border-bottom: 3px double var(--ink);
+      padding: 2rem 3rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      gap: 1rem;
+    }
+
+    .masthead-left {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .masthead-title {
+      text-align: center;
+    }
+
+    .masthead-title h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .masthead-title .subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    .masthead-right {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .masthead-right .edition {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    /* TICKER BAR */
+    .ticker {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.5rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+    }
+
+    .ticker-inner {
+      display: inline-block;
+      animation: ticker 40s linear infinite;
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(100vw); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .ticker-sep {
+      color: var(--accent);
+      margin: 0 1.5rem;
+    }
+
+    /* LAYOUT */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 3rem;
+    }
+
+    /* ARCHIVE NAV */
+    .archive-bar {
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 0;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .archive-bar::-webkit-scrollbar { display: none; }
+
+    .archive-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.05em;
+      padding: 0.4rem 1rem;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: all 0.15s;
+      border-right: 1px solid var(--border);
+    }
+
+    .archive-btn:first-child { border-left: 1px solid var(--border); }
+
+    .archive-btn:hover { background: var(--cream); color: var(--ink); }
+
+    .archive-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    /* MAIN CONTENT */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 0;
+      min-height: 70vh;
+    }
+
+    /* BRIEFING CONTENT */
+    .briefing-content {
+      border-right: 1px solid var(--border);
+      padding: 2.5rem 3rem 2.5rem 0;
+    }
+
+    .briefing-date-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .briefing-date-header .date-label {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .briefing-date-header .date-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Rendered markdown styles */
+    .briefing-body h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 2rem 0 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .briefing-body h2:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+
+    .briefing-body h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 1.5rem 0 0.5rem;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .briefing-body p {
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: #2a2520;
+      margin-bottom: 0.75rem;
+    }
+
+    .briefing-body strong {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .briefing-body ul, .briefing-body ol {
+      padding-left: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .briefing-body li {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #2a2520;
+      margin-bottom: 0.3rem;
+    }
+
+    .briefing-body hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 1.5rem 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+
+    .briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .briefing-table th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--cream);
+      padding: 0.6rem 1rem;
+      text-align: left;
+      border-bottom: 2px solid var(--border);
+      font-weight: 400;
+    }
+
+    .briefing-table td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.5;
+      color: #2a2520;
+    }
+
+    .briefing-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .briefing-table tr:hover td {
+      background: var(--cream);
+    }
+
+    /* Links */
+    .briefing-body a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-light);
+      transition: border-color 0.15s;
+    }
+
+    .briefing-body a:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    /* Cluster cards */
+    .cluster-card {
+      background: var(--cream);
+      border-left: 3px solid var(--accent);
+      padding: 1.25rem 1.5rem;
+      margin: 1rem 0;
+      border-radius: 0 2px 2px 0;
+    }
+
+    .cluster-card .so-what {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+      margin-right: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .tag-signal { background: #d4ede0; color: var(--signal); }
+    .tag-noise { background: #f0ddd5; color: var(--noise); }
+    .tag-watch { background: #d5dded; color: var(--watch); }
+    .tag-data { background: #ede8d5; color: #5a4a1a; }
+
+    /* SIDEBAR */
+    .sidebar {
+      padding: 2rem 0 2rem 2rem;
+    }
+
+    .sidebar-section {
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-section:last-child { border-bottom: none; }
+
+    .sidebar-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .stat-item {
+      margin-bottom: 1rem;
+    }
+
+    .stat-number {
+      font-family: 'Fraunces', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+      line-height: 1.3;
+    }
+
+    .domain-pill {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      padding: 0.3rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      margin: 0.2rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .domain-pill:hover, .domain-pill.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    /* LOADING */
+    .loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40vh;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .loading-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* EMPTY STATE */
+    .empty-state {
+      padding: 4rem 0;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state p {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* BRAND BAR (link back to inverisla.com) */
+    .brandbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.6rem 3rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .brandbar a { color: var(--ink); text-decoration: none; }
+    .brandbar a:hover { color: #82662F; }
+    .brandbar a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .brandbar-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+    }
+    .brandbar-mark {
+      width: 16px;
+      height: 16px;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .brandbar-mark::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      background: var(--accent);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .brandbar-cta { color: var(--muted) !important; }
+    .brandbar-cta:hover { color: #82662F !important; }
+
+    /* WHO WRITES IT */
+    .about-brief {
+      max-width: 760px;
+      margin: 3rem auto 0;
+      padding: 0 3rem;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--ink);
+      font-weight: 400;
+    }
+    .about-brief a { color: #82662F; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* FOOTER */
+    footer {
+      border-top: 3px double var(--ink);
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    footer .footer-left {
+      font-family: 'Fraunces', serif;
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    footer .footer-right {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .masthead { grid-template-columns: 1fr; text-align: center; padding: 1.5rem; }
+      .brandbar { padding: 0.6rem 1.5rem; }
+      .brandbar-cta-long { display: none; }
+      .about-brief { padding: 0 1.5rem; margin-top: 2rem; }
+      .masthead-left, .masthead-right { display: none; }
+      .container { padding: 0 1.5rem; }
+      .main-grid { grid-template-columns: 1fr; }
+      .briefing-content { border-right: none; padding: 1.5rem 0; }
+      .sidebar { padding: 1.5rem 0; border-top: 1px solid var(--border); }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+    }
+
+    /* Data points callout */
+    .data-points {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 2px;
+      list-style: none;
+      padding-left: 1.5rem;
+    }
+
+    .data-points li {
+      padding: 0.5rem 0;
+      border-bottom: 1px dotted var(--border);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      position: relative;
+      padding-left: 1.25rem;
+    }
+
+    .data-points li:last-child {
+      border-bottom: none;
+    }
+
+    .data-points li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.7rem;
+      top: 0.6rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BRAND BAR: back to inverisla.com (inverisla-website#43) -->
+  <div class="brandbar">
+    <a class="brandbar-home" href="https://inverisla.com/?src=brief"><span class="brandbar-mark" aria-hidden="true"></span>Inverisla</a>
+    <a class="brandbar-cta" href="https://inverisla.com/platform-review?src=brief">Platform reviews<span class="brandbar-cta-long"> for technology founders</span> <span aria-hidden="true">→</span></a>
+  </div>
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="masthead-left">
+      Hospitality Technology Intelligence<br>
+      AI Readiness & Strategy Monitor
+    </div>
+    <div class="masthead-title">
+      <h1>The Daily Brief</h1>
+      <div class="subtitle">AI in Hospitality &nbsp;·&nbsp; Signal Over Noise</div>
+    </div>
+    <div class="masthead-right">
+      <div class="edition" id="current-date-display">Wednesday, 2 December 2026</div>
+      <div style="margin-top: 0.3rem;">Independent Intelligence</div>
+    </div>
+  </header>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <span class="ticker-inner" id="ticker-content">Signal over noise · Vendor independent</span>
+  </div>
+
+  <div class="container">
+
+    <!-- ARCHIVE NAV -->
+    <nav class="archive-bar" id="archive-nav"><a class="archive-btn active" href="/briefings/2026-12-02.html">2 Dec</a>
+      <a class="archive-btn " href="/briefings/2026-11-30.html">30 Nov</a>
+      <a class="archive-btn " href="/briefings/2026-11-27.html">27 Nov</a>
+      <a class="archive-btn " href="/briefings/2026-11-25.html">25 Nov</a>
+      <a class="archive-btn " href="/briefings/2026-11-23.html">23 Nov</a>
+      <a class="archive-btn " href="/briefings/2026-11-20.html">20 Nov</a>
+      <a class="archive-btn " href="/briefings/2026-11-18.html">18 Nov</a>
+      <a class="archive-btn " href="/briefings/2026-11-16.html">16 Nov</a>
+      <a class="archive-btn " href="/briefings/2026-11-13.html">13 Nov</a>
+      <a class="archive-btn " href="/briefings/2026-11-11.html">11 Nov</a>
+      <a class="archive-btn " href="/briefings/2026-11-09.html">9 Nov</a>
+      <a class="archive-btn " href="/briefings/2026-11-06.html">6 Nov</a>
+      <a class="archive-btn " href="/briefings/2026-11-04.html">4 Nov</a>
+      <a class="archive-btn " href="/briefings/2026-11-02.html">2 Nov</a>
+      <a class="archive-btn " href="/briefings/2026-10-30.html">30 Oct</a>
+      <a class="archive-btn " href="/briefings/2026-10-28.html">28 Oct</a>
+      <a class="archive-btn " href="/briefings/2026-10-26.html">26 Oct</a>
+      <a class="archive-btn " href="/briefings/2026-10-23.html">23 Oct</a>
+      <a class="archive-btn " href="/briefings/2026-10-21.html">21 Oct</a>
+      <a class="archive-btn " href="/briefings/2026-10-19.html">19 Oct</a>
+      <a class="archive-btn " href="/briefings/2026-10-16.html">16 Oct</a>
+      <a class="archive-btn " href="/briefings/2026-10-14.html">14 Oct</a>
+      <a class="archive-btn " href="/briefings/2026-10-12.html">12 Oct</a>
+      <a class="archive-btn " href="/briefings/2026-10-09.html">9 Oct</a>
+      <a class="archive-btn " href="/briefings/2026-10-07.html">7 Oct</a>
+      <a class="archive-btn " href="/briefings/2026-10-05.html">5 Oct</a>
+      <a class="archive-btn " href="/briefings/2026-10-02.html">2 Oct</a>
+      <a class="archive-btn " href="/briefings/2026-09-30.html">30 Sept</a>
+      <a class="archive-btn " href="/briefings/2026-09-28.html">28 Sept</a>
+      <a class="archive-btn " href="/briefings/2026-09-25.html">25 Sept</a>
+      <a class="archive-btn " href="/briefings/2026-09-23.html">23 Sept</a>
+      <a class="archive-btn " href="/briefings/2026-09-21.html">21 Sept</a>
+      <a class="archive-btn " href="/briefings/2026-09-18.html">18 Sept</a>
+      <a class="archive-btn " href="/briefings/2026-09-16.html">16 Sept</a>
+      <a class="archive-btn " href="/briefings/2026-09-14.html">14 Sept</a>
+      <a class="archive-btn " href="/briefings/2026-09-11.html">11 Sept</a>
+      <a class="archive-btn " href="/briefings/2026-09-09.html">9 Sept</a>
+      <a class="archive-btn " href="/briefings/2026-09-07.html">7 Sept</a>
+      <a class="archive-btn " href="/briefings/2026-09-04.html">4 Sept</a>
+      <a class="archive-btn " href="/briefings/2026-09-02.html">2 Sept</a>
+      <a class="archive-btn " href="/briefings/2026-08-31.html">31 Aug</a>
+      <a class="archive-btn " href="/briefings/2026-08-28.html">28 Aug</a>
+      <a class="archive-btn " href="/briefings/2026-08-26.html">26 Aug</a>
+      <a class="archive-btn " href="/briefings/2026-08-24.html">24 Aug</a>
+      <a class="archive-btn " href="/briefings/2026-08-21.html">21 Aug</a>
+      <a class="archive-btn " href="/briefings/2026-08-19.html">19 Aug</a>
+      <a class="archive-btn " href="/briefings/2026-08-17.html">17 Aug</a>
+      <a class="archive-btn " href="/briefings/2026-08-14.html">14 Aug</a>
+      <a class="archive-btn " href="/briefings/2026-08-12.html">12 Aug</a>
+      <a class="archive-btn " href="/briefings/2026-08-10.html">10 Aug</a>
+      <a class="archive-btn " href="/briefings/2026-08-07.html">7 Aug</a>
+      <a class="archive-btn " href="/briefings/2026-08-05.html">5 Aug</a>
+      <a class="archive-btn " href="/briefings/2026-08-03.html">3 Aug</a>
+      <a class="archive-btn " href="/briefings/2026-07-31.html">31 Jul</a>
+      <a class="archive-btn " href="/briefings/2026-07-29.html">29 Jul</a>
+      <a class="archive-btn " href="/briefings/2026-07-24.html">24 Jul</a>
+      <a class="archive-btn " href="/briefings/2026-07-22.html">22 Jul</a>
+      <a class="archive-btn " href="/briefings/2026-07-20.html">20 Jul</a>
+      <a class="archive-btn " href="/briefings/2026-07-17.html">17 Jul</a>
+      <a class="archive-btn " href="/briefings/2026-07-15.html">15 Jul</a>
+      <a class="archive-btn " href="/briefings/2026-07-13.html">13 Jul</a>
+      <a class="archive-btn " href="/briefings/2026-07-10.html">10 Jul</a>
+      <a class="archive-btn " href="/briefings/2026-07-08.html">8 Jul</a>
+      <a class="archive-btn " href="/briefings/2026-07-06.html">6 Jul</a>
+      <a class="archive-btn " href="/briefings/2026-07-03.html">3 Jul</a>
+      <a class="archive-btn " href="/briefings/2026-07-01.html">1 Jul</a>
+      <a class="archive-btn " href="/briefings/2026-06-29.html">29 Jun</a>
+      <a class="archive-btn " href="/briefings/2026-06-26.html">26 Jun</a>
+      <a class="archive-btn " href="/briefings/2026-06-24.html">24 Jun</a>
+      <a class="archive-btn " href="/briefings/2026-06-22.html">22 Jun</a>
+      <a class="archive-btn " href="/briefings/2026-06-19.html">19 Jun</a>
+      <a class="archive-btn " href="/briefings/2026-06-17.html">17 Jun</a>
+      <a class="archive-btn " href="/briefings/2026-06-15.html">15 Jun</a>
+      <a class="archive-btn " href="/briefings/2026-06-12.html">12 Jun</a>
+      <a class="archive-btn " href="/briefings/2026-06-10.html">10 Jun</a>
+      <a class="archive-btn " href="/briefings/2026-06-08.html">8 Jun</a>
+      <a class="archive-btn " href="/briefings/2026-06-05.html">5 Jun</a>
+      <a class="archive-btn " href="/briefings/2026-06-03.html">3 Jun</a>
+      <a class="archive-btn " href="/briefings/2026-06-01.html">1 Jun</a>
+      <a class="archive-btn " href="/briefings/2026-05-29.html">29 May</a>
+      <a class="archive-btn " href="/briefings/2026-05-27.html">27 May</a>
+      <a class="archive-btn " href="/briefings/2026-05-25.html">25 May</a>
+      <a class="archive-btn " href="/briefings/2026-05-22.html">22 May</a>
+      <a class="archive-btn " href="/briefings/2026-05-20.html">20 May</a>
+      <a class="archive-btn " href="/briefings/2026-05-16.html">16 May</a>
+      <a class="archive-btn " href="/briefings/2026-05-15.html">15 May</a>
+      <a class="archive-btn " href="/briefings/2026-05-14.html">14 May</a>
+      <a class="archive-btn " href="/briefings/2026-05-13.html">13 May</a>
+      <a class="archive-btn " href="/briefings/2026-05-12.html">12 May</a>
+      <a class="archive-btn " href="/briefings/2026-05-11.html">11 May</a>
+      <a class="archive-btn " href="/briefings/2026-05-10.html">10 May</a>
+      <a class="archive-btn " href="/briefings/2026-05-09.html">9 May</a>
+      <a class="archive-btn " href="/briefings/2026-05-08.html">8 May</a>
+      <a class="archive-btn " href="/briefings/2026-05-07.html">7 May</a>
+      <a class="archive-btn " href="/briefings/2026-05-06.html">6 May</a>
+      <a class="archive-btn " href="/briefings/2026-05-05.html">5 May</a>
+      <a class="archive-btn " href="/briefings/2026-05-04.html">4 May</a>
+      <a class="archive-btn " href="/briefings/2026-05-03.html">3 May</a>
+      <a class="archive-btn " href="/briefings/2026-05-02.html">2 May</a>
+      <a class="archive-btn " href="/briefings/2026-04-30.html">30 Apr</a>
+      <a class="archive-btn " href="/briefings/2026-04-29.html">29 Apr</a>
+      <a class="archive-btn " href="/briefings/2026-04-28.html">28 Apr</a>
+      <a class="archive-btn " href="/briefings/2026-04-27.html">27 Apr</a>
+      <a class="archive-btn " href="/briefings/2026-04-26.html">26 Apr</a>
+      <a class="archive-btn " href="/briefings/2026-04-25.html">25 Apr</a>
+      <a class="archive-btn " href="/briefings/2026-04-18.html">18 Apr</a>
+      <a class="archive-btn " href="/briefings/2026-04-17.html">17 Apr</a>
+      <a class="archive-btn " href="/briefings/2026-04-16.html">16 Apr</a>
+      <a class="archive-btn " href="/briefings/2026-04-15.html">15 Apr</a></nav>
+
+    <!-- MAIN -->
+    <div class="main-grid">
+      <main class="briefing-content">
+        <div id="briefing-output">
+        <div class="briefing-date-header">
+          <div class="date-label">Wednesday, 2 December 2026</div>
+          <div class="date-meta">Daily Intelligence Report</div>
+        </div>
+        <div class="briefing-body"><h2>Operational AI</h2>
+<p>Both restaurant delivery and hotel operations crossed production milestones this cycle, with DoorDash dominating the restaurant side across three distinct threads and five major hotel chains confirming AI has formally left the pilot stage.</p>
+<p><strong>DoorDash</strong> (1 Dec) published details of its Decoupled Search Grounding (DSG) system — an MCP-compatible infrastructure layer that separates evidence retrieval from LLM reasoning, letting teams swap search providers without changing the underlying model. On 7,988 retail queries, DSG paired with Gemini Flash and Serper achieved 93.90% accuracy versus 93.40% for native Google grounding, while cutting per-query search costs from $7.90 to $0.11 — a 98%+ reduction — driven by a 99.4% warm-cache hit rate and cheaper third-party retrieval APIs priced at roughly $0.30–$1.00 per 1,000 queries. Average query latency fell from 4,570ms to 1,465ms. DoorDash describes DSG as running in production for query-intent evaluations, not yet as a product offered to partners. For restaurant operators integrating with DoorDash&#39;s AI surfaces (Ask DoorDash, Text DoorDash, the MCP corporate-ordering connector launched in September), DSG represents the cost infrastructure that makes those products viable at scale without eroding platform economics.</p>
+<p><strong>DoorDash</strong> (1 Dec) released its Grocery and Alcohol Delivery Trends Report, the first to quantify AI&#39;s effect on DoorDash basket values in the grocery channel. Among consumers who placed grocery orders both with and without Ask DoorDash, their average AI-assisted orders carried nearly 50% higher basket values than their standard orders, based on orders placed in August through early September 2026. Separately, 28% of grocery delivery respondents reported using AI tools — ChatGPT, Google AI, AI search summaries, or in-app shopping assistants — to help with grocery decisions in the past six months.</p>
+<p><strong>DoorDash</strong> (1 Dec/2 Dec) CEO Tony Xu appeared as a featured customer in the AWS re:Invent 2026 Day One keynote in Las Vegas, using the platform to describe the company&#39;s autonomous delivery infrastructure rather than announce new products. Xu disclosed that DoorDash runs 5.5 million simulated delivery scenarios per software release to catch model regressions, reducing regression detection from two weeks to two and a half days. Weekly over-the-air software updates now go out to Dot, the company&#39;s ground delivery robot currently piloting in Phoenix and Salt Lake City. Its Autonomous Delivery Platform determines in real time whether a given order goes to a human Dasher, Dot, a DoorDash Air drone, or a partner autonomous vehicle. &quot;Demos are really easy, and scaling is incredibly hard,&quot; Xu said on stage.</p>
+<p><strong>IHG, Choice Hotels, Wyndham, Marriott and Hilton</strong> (30 Nov) each confirmed through industry reporting (Hotel Management, via Wisevoter) that AI has moved from pilots into daily operations. IHG has conversational search and agentic service booking in production. Choice Hotels has AI deployed across multiple operational areas. Wyndham is using an AI-enabled commercial platform to consolidate revenue management, marketing and sales. Hilton evaluates opportunities against technology, data and process readiness alongside revenue, cost and guest value criteria. The reporting frames the shift explicitly: &quot;A year ago: hotel companies were focused on pilots and proofs of concept. Today: AI applications are in production.&quot;</p>
+<p>Sources: <a href="https://emergent.sh/news/doordash-dsg-cuts-llm-search-grounding-costs">DoorDash DSG via InfoQ/Emergent, 1 Dec 2026</a> · <a href="https://www.bluebookservices.com/doordash-grocery-delivery-trends-report-shows-rise-of-ai/">DoorDash Grocery Trends Report via Blue Book Services, 1 Dec 2026</a> · <a href="https://tbreak.com/doordash-tony-xu-delivery-robots-drones-aws-reinvent/">Tony Xu at AWS re:Invent via Tbreak, 2 Dec 2026</a> · <a href="https://wisevoter.com/world/2026/11/30/hotel-companies-move-ai-into-production">Hotel Companies Move AI Into Production, Wisevoter, 30 Nov 2026</a></p>
+<div class="so-what"><strong>So what:</strong> The 50% basket-value lift from Ask DoorDash is the most commercially actionable number in this cycle. It sets a concrete benchmark for what AI-assisted discovery can do to average order value, and means menu catalog quality, pricing accuracy and item photography on the DoorDash platform now directly influence AI-driven basket composition — not just human search behavior. For hotel operators, the production shift among five major chains resets the baseline expectation: asset owners and management companies will increasingly ask why a property is still experimenting rather than deploying measurable AI tools.</div>
+<hr>
+<h2>AI Visibility &amp; Discovery</h2>
+<p>One window development touches how hospitality service businesses appear inside AI agents for the first time internationally.</p>
+<p><strong>OpenAI</strong> (1 Dec) opened ChatGPT Business Agents to eligible online stores and service businesses in unnamed markets outside the US, allowing them to build branded conversational agents in Business Hub that surface directly in ChatGPT conversations and answer customer questions about their products. Advertisers meeting OpenAI&#39;s policies can place those agents into ad campaigns as Sponsored Business Agents with reach, frequency and unique-click reporting now available in Ads Manager. The domestic US equivalent launched in mid-November as part of OpenAI Businesses; this international rollout means restaurant groups and hotel operators with non-US footprints can now claim profiles and build agents visible in ChatGPT discovery.</p>
+<p>Sources: <a href="https://www.shopifreaks.com/openai-opens-chatgpt-business-agents-to-sellers-outside-the-us-and-adds-reach-and-frequency-reporting-to-chatgpt-ads-manager/">OpenAI Business Agents international via Shopifreaks, 1 Dec 2026</a></p>
+<div class="so-what"><strong>So what:</strong> Any multi-unit restaurant brand or hotel group with international properties that hasn&#39;t yet claimed its ChatGPT Business profile is ceding the first-mover window in conversational AI discovery. The Sponsored Business Agents format creates a paid discovery channel distinct from traditional search ads — worth including in Q1 2027 planning for hospitality marketers who want their brand to appear when guests are asking ChatGPT what to book or where to eat.</div>
+<hr>
+<h2>Governance &amp; Security</h2>
+<p>The AWS re:Invent Day One keynote introduced a cluster of agent-identity and governance products directly relevant to hospitality operators running agentic workflows for reservations, revenue management or guest service.</p>
+<p><strong>AWS</strong> (1 Dec) announced four products at re:Invent 2026 addressing the agent governance gap: <strong>IAM for Agents</strong>, which gives every agent and sub-agent a verifiable identity with scoped, revocable credentials; <strong>Greenlight</strong>, which lets operators define explicit rules and actions for background agents using their business data, standard operating procedures and security policies; <strong>Assurance</strong>, which supports compliance auditing of agent behavior; and <strong>Continuum for Agents</strong>, an agentic security service designed to continuously discover, prioritize, validate and remediate security risks in agent-driven workloads. CEO Matt Garman framed agents as AWS&#39;s new &quot;super users,&quot; noting they &quot;break traffic patterns that our existing systems were just never built for.&quot; The products are general-purpose enterprise tools, but map directly onto the AI governance gap the RH-ISAC 2026 CISO benchmark identified as the top hospitality security friction point — specifically, the absence of agent-scoped permissions, audit trails and incident paths.</p>
+<p>Sources: <a href="https://www.itpro.com/it-infrastructure/live/aws-re-invent-2026-all-the-news-updates-and-announcements-from-the-day-one-keynote">AWS re:Invent Day One Keynote live coverage, ITPro, 1 Dec 2026</a></p>
+<div class="so-what"><strong>So what:</strong> Hotel and restaurant operators evaluating or already running third-party agentic tools — for yield management, automated guest messaging, POS integrations — should use IAM for Agents and Greenlight as the new vendor evaluation checklist: does your AI vendor&#39;s agent receive a scoped, revocable identity? Can it be constrained to defined tools and data? Is there an audit log of what it read or changed? If not, that is the governance gap, not an edge case.</div>
+<hr>
+<h2>Agentwashing</h2>
+<div class="table-wrap"><table class="briefing-table">
+<thead>
+<tr>
+<th>Vendor</th>
+<th>Claim</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DoorDash</td>
+<td>DSG cuts LLM search grounding costs by 98% with no accuracy loss in production</td>
+<td><strong>Signal</strong> — Benchmarked on 7,988 live production queries; specific cost figures ($7.90→$0.11/1,000 queries), accuracy comparison against native Google grounding (93.90% vs 93.40%) and latency data published via InfoQ</td>
+</tr>
+<tr>
+<td>IHG / Choice / Wyndham / Marriott / Hilton</td>
+<td>AI moved from pilots to live production across guest-service, revenue and call-center operations</td>
+<td><strong>Watch</strong> — Self-reported to Hotel Management; no third-party audit or operational KPIs cited. Claims are directionally credible given earnings disclosures, but &quot;in production&quot; spans a wide range from one automated email tool to full call-centre transformation — the distinction matters for buyers assessing competitive positioning</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2>DATA POINTS FOR COMMERCIAL CASE</h2>
+<ul class="data-points">
+<li>Among DoorDash consumers who placed grocery orders both with and without Ask DoorDash, their average AI-assisted orders had nearly 50% higher basket values than standard non-AI orders, based on August–early September 2026 data (DoorDash Grocery &amp; Alcohol Delivery Trends Report, 1 Dec 2026)</li>
+<li>28% of DoorDash grocery delivery survey respondents used AI tools — including ChatGPT, Google AI, AI search summaries or in-app shopping assistants — to help with grocery decisions in the past six months (DoorDash, 1 Dec 2026)</li>
+<li>DoorDash DSG cut LLM search grounding costs from $7.90 to $0.11 per 1,000 queries — a 98%+ reduction — while maintaining 93.90% accuracy versus 93.40% for native Google grounding on 7,988 retail queries (DoorDash/InfoQ, 1 Dec 2026)</li>
+<li>A 99.4% warm-cache hit rate cut average DoorDash DSG query latency from 4,570ms to 1,465ms (DoorDash/InfoQ, 1 Dec 2026)</li>
+<li>DoorDash runs 5.5 million simulated delivery scenarios per software release, cutting model-regression detection from two weeks to two and a half days (Tony Xu, AWS re:Invent Day One keynote, 1 Dec 2026)</li>
+<li>46% of DoorDash grocery delivery survey respondents have been ordering delivery for three years or longer, indicating habitual rather than experimental behavior (DoorDash Grocery Trends Report, 1 Dec 2026)</li>
+</ul>
+<hr>
+<p>Watchlist, nothing new in window: SevenRooms, OpenTable, Resy, Tock, TheFork, Booking Holdings, American Express (dining/restaurants), Toast, Google (restaurant or hotel booking), Deliveroo.</p>
+<hr>
+</div></div>
+      </main>
+
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">This Edition</div>
+          <div id="sidebar-stats">
+            <div class="stat-item">
+              <div class="stat-number" id="stat-clusters">3</div>
+              <div class="stat-label">Signal clusters identified</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="stat-flags">2</div>
+              <div class="stat-label">Vendor claims assessed</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="stat-sources">6</div>
+              <div class="stat-label">Sources cited</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">Filter by Domain</div>
+          <div id="domain-filters">
+            <span class="domain-pill active" data-domain="all">All</span>
+            <span class="domain-pill" data-domain="data">Data & Integration</span>
+            <span class="domain-pill" data-domain="visibility">AI Visibility</span>
+            <span class="domain-pill" data-domain="vendor">Vendor Moves</span>
+            <span class="domain-pill" data-domain="ops">Operational AI</span>
+            <span class="domain-pill" data-domain="people">People & Skills</span>
+            <span class="domain-pill" data-domain="governance">Governance</span>
+            <span class="domain-pill" data-domain="funding">Funding & M&A</span>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">Archive</div>
+          <div id="sidebar-archive" style="font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--muted); line-height: 2;"><div style="padding: 0.1rem 0;"><a href="/briefings/2026-12-02.html" style="color: inherit; text-decoration: none;">Wednesday, 2 December 2026</a></div>
+            <div style="padding: 0.1rem 0;"><a href="/briefings/2026-11-30.html" style="color: inherit; text-decoration: none;">Monday, 30 November 2026</a></div>
+            <div style="padding: 0.1rem 0;"><a href="/briefings/2026-11-27.html" style="color: inherit; text-decoration: none;">Friday, 27 November 2026</a></div>
+            <div style="padding: 0.1rem 0;"><a href="/briefings/2026-11-25.html" style="color: inherit; text-decoration: none;">Wednesday, 25 November 2026</a></div>
+            <div style="padding: 0.1rem 0;"><a href="/briefings/2026-11-23.html" style="color: inherit; text-decoration: none;">Monday, 23 November 2026</a></div>
+            <div style="padding: 0.1rem 0;"><a href="/briefings/2026-11-20.html" style="color: inherit; text-decoration: none;">Friday, 20 November 2026</a></div>
+            <div style="padding: 0.1rem 0;"><a href="/briefings/2026-11-18.html" style="color: inherit; text-decoration: none;">Wednesday, 18 November 2026</a></div>
+            <div style="padding: 0.1rem 0;"><a href="/briefings/2026-11-16.html" style="color: inherit; text-decoration: none;">Monday, 16 November 2026</a></div>
+            <div style="padding: 0.1rem 0;"><a href="/briefings/2026-11-13.html" style="color: inherit; text-decoration: none;">Friday, 13 November 2026</a></div>
+            <div style="padding: 0.1rem 0;"><a href="/briefings/2026-11-11.html" style="color: inherit; text-decoration: none;">Wednesday, 11 November 2026</a></div></div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">About</div>
+          <p style="font-size: 0.78rem; color: var(--muted); line-height: 1.6;">
+            Hospitality AI intelligence for operators and PE-backed SaaS companies. 
+            Signal-first. Vendor-independent. Generated three times a week by an 
+            autonomous research agent scanning 15+ trade press, research, and 
+            technology sources.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- WHO WRITES IT (inverisla-website#43) -->
+  <div class="about-brief">
+    <p>The Daily Brief is researched and drafted by an AI agent that Colin Winning, the former CTO and CEO of ResDiary, built and runs at <a href="https://inverisla.com/?src=brief">Inverisla</a>. If your own platform needs an independent look, start with the <a href="https://inverisla.com/platform-review?src=brief">platform review</a>.</p>
+  </div>
+
+  <footer>
+    <div class="footer-left">A publication from <a href="https://inverisla.com/?src=brief">Inverisla</a></div>
+    <div class="footer-right">Generated Mon/Wed/Fri · Signal over noise · Vendor independent</div>
+  </footer>
+
+  <script>
+    // Cosmetic only: domain pill active state (filtering not yet implemented)
+    document.querySelectorAll('.domain-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.domain-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+      });
+    });
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6dc51b39b9a943e49c9c039781bef7a2"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
